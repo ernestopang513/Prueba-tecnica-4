@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./components/ui/card"
 import { formatDate } from "./helper/formatDate"
-import { data } from "./mocks/mock"
+import { data, type User } from "./mocks/mock"
 import { Select, SelectContent, SelectItem, SelectTrigger } from "./components/ui/select";
 import { SelectValue } from "@radix-ui/react-select";
 import { Checkbox } from "./components/ui/checkbox";
 import { Label } from "./components/ui/label";
 import { Input } from "./components/ui/input";
+
 
 export interface filtersProps {
   role: string;
@@ -16,6 +17,7 @@ export interface filtersProps {
   sortByDate: string;
 
 }
+const data2: User[] = [];
 
 export const PruebaTecnica = () => {
 
@@ -175,51 +177,60 @@ export const PruebaTecnica = () => {
 
         </div>
 
-
-
       </aside>
 
       <main className="flex-1 bg-gray-50 p-6 overflow-y-auto">
 
         <h2 className="text-2xl font-semibold mb-4" >Candidatos</h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
 
 
-          {
-            data.map(user => (
+        {
+          filteredData.length === 0 ? (
+            <div className="text-center py-12 text-gray-500" >
+              No se encontraron condidatos con los filtros seleccionados.
+            </div>
+          ) :
+            (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
+                {
 
-              <Card className="p-4 font-montserrat">
-                <CardHeader>
-                  <CardTitle>{user.name}</CardTitle>
-                  <CardDescription className="font-thin">{user.role}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-5">
-                  <div className="flex justify-between rounded-2xl p-2 bg-[#F0EEF9]">
-                    <p className="font-bold" >Años de experiencia:</p>
-                    <p>{user.experienceYears} años</p>
-                  </div>
-                  <div className="flex justify-between rounded-2xl p-2 bg-[#F0EEF9]">
-                    <p className="font-bold">Email:</p>
-                    <p>{user.email}</p>
-                  </div>
-                  <div className="flex justify-between rounded-2xl p-2 bg-[#F0EEF9]">
-                    <p className="font-bold">RFC:</p>
-                    <p>{user.hasRFC ? "Registrado" : "Pendiente"}</p>
-                  </div>
-                  <div className="flex justify-between rounded-2xl p-2 bg-[#F0EEF9]">
-                    <p className="font-bold">Migrante:</p>
-                    <p>{user.isMigrant ? "Migrante" : "Residente"}</p>
-                  </div>
-                </CardContent>
-                <CardFooter className="font-thin" >
-                  <p>Afiliado el dia: {formatDate(user.createdAt)}</p>
-                </CardFooter>
-              </Card>
+                  filteredData.map(user => (
 
-            ))
-          }
-        </div>
+                    <Card className="p-4 font-montserrat">
+                      <CardHeader>
+                        <CardTitle>{user.name}</CardTitle>
+                        <CardDescription className="font-thin">{user.role}</CardDescription>
+                      </CardHeader>
+                      <CardContent className="flex flex-col gap-5">
+                        <div className="flex justify-between rounded-2xl p-2 bg-[#F0EEF9]">
+                          <p className="font-bold" >Años de experiencia:</p>
+                          <p>{user.experienceYears} años</p>
+                        </div>
+                        <div className="flex justify-between rounded-2xl p-2 bg-[#F0EEF9]">
+                          <p className="font-bold">Email:</p>
+                          <p>{user.email}</p>
+                        </div>
+                        <div className="flex justify-between rounded-2xl p-2 bg-[#F0EEF9]">
+                          <p className="font-bold">RFC:</p>
+                          <p>{user.hasRFC ? "Registrado" : "Pendiente"}</p>
+                        </div>
+                        <div className="flex justify-between rounded-2xl p-2 bg-[#F0EEF9]">
+                          <p className="font-bold">Migrante:</p>
+                          <p>{user.isMigrant ? "Migrante" : "Residente"}</p>
+                        </div>
+                      </CardContent>
+                      <CardFooter className="font-thin" >
+                        <p>Afiliado el dia: {formatDate(user.createdAt)}</p>
+                      </CardFooter>
+                    </Card>
+
+                  ))
+                }
+              </div>
+
+            )
+        }
       </main>
     </div>
   )
