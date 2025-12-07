@@ -4,11 +4,12 @@ import { formatDate } from "@/helper/formatDate";
 
 interface Props {
     errorMessage: string | null;
-    filteredData: User[]
+    filteredData: User[];
+    status: 'loading' | 'error' | 'success'
 
 }
 
-export const CandidatesGrid = ({errorMessage, filteredData}: Props) => {
+export const CandidatesGrid = ({errorMessage, filteredData, status}: Props) => {
   return (
       <main className="flex-1 bg-gray-50 p-6 overflow-y-auto">
 

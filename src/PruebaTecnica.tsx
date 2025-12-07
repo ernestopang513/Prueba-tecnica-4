@@ -1,14 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./components/ui/card"
-import { formatDate } from "./helper/formatDate"
 import { data, type User } from "./mocks/mock"
 import { FilterSideBar } from "./components/candidates/FilterSidebar";
 import { CandidatesGrid } from "./components/candidates/CandidatesGrid";
-// import { Select, SelectContent, SelectItem, SelectTrigger } from "./components/ui/select";
-// import { SelectValue } from "@radix-ui/react-select";
-// import { Checkbox } from "./components/ui/checkbox";
-// import { Label } from "./components/ui/label";
-// import { Input } from "./components/ui/input";
 
 
 export interface filtersProps {
@@ -82,7 +75,9 @@ export const PruebaTecnica = () => {
   useEffect(() => {
     setTimeout(() => {
     try{
+
         // throw new Error("Error inesperado al obtener datos");
+        
         setUsers(data);
         setStatus("success");
       }catch (error: any) {
@@ -110,6 +105,7 @@ export const PruebaTecnica = () => {
       <CandidatesGrid
         errorMessage={errorMessage}
         filteredData={filteredData}
+        status={status}
 
       />
 
