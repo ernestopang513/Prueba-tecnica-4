@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./components/ui/card"
 import { formatDate } from "./helper/formatDate"
 import { data, type User } from "./mocks/mock"
@@ -17,9 +17,12 @@ export interface filtersProps {
   sortByDate: string;
 
 }
-const data2: User[] = [];
 
 export const PruebaTecnica = () => {
+
+  const [status, setStatus] = useState<'loading' | 'error' | 'success'>('loading');
+  const [users, setUsers] = useState<User[]>([])
+  const [errorMessage, setErrorMessage] = useState<string | null >(null);
 
   const [filters, setFilters] = useState<filtersProps>({
     role: 'all',
@@ -30,12 +33,12 @@ export const PruebaTecnica = () => {
   })
 
   const uniqueRoles = useMemo(() => {
-    return ['all', ...new Set(data.map(user => user.role))];
+    return ['all', ...new Set(users.map(user => user.role))];
   }, []);
 
   const filteredData = useMemo(() => {
 
-    let result = [...data];
+    let result = [...users];
 
     if (filters.role !== 'all') {
       result = result.filter(user => user.role === filters.role);
@@ -62,7 +65,7 @@ export const PruebaTecnica = () => {
     })
 
     return result;
-  }, [filters])
+  }, [filters, users])
 
   const resetFilters = () => {
     setFilters({
@@ -72,6 +75,31 @@ export const PruebaTecnica = () => {
       minExperience: 0,
       sortByDate: 'recent'
     })
+  }
+
+  useEffect(() => {
+    try{
+
+      setTimeout(() => {
+        setUsers(data);
+        setStatus("success");
+      }, 800)
+
+
+    }catch (error: any) {
+      setStatus('error');
+      setErrorMessage(error.message)
+    }
+  }, [])
+
+ 
+
+  if (status === 'error') {
+    return (
+      <div className="p-4 text-red-500 font-semibold">
+        {errorMessage ?? 'Error inesperado' } 
+      </div>
+    )
   }
 
   return (
@@ -183,10 +211,10 @@ export const PruebaTecnica = () => {
 
         <h2 className="text-2xl font-semibold mb-4" >Candidatos</h2>
 
+        {status === 'loading' && <div>Loading</div>}
 
-
-        {
-          filteredData.length === 0 ? (
+        { 
+          (filteredData.length === 0) && (status !== 'loading') ? (
             <div className="text-center py-12 text-gray-500" >
               No se encontraron condidatos con los filtros seleccionados.
             </div>
