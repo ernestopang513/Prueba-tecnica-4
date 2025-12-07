@@ -19,7 +19,7 @@ export const FilterSideBar = ({resetFilters, filters, setFilters, uniqueRoles}: 
         <div className="flex justify-between items-center mb-5">
           <h3 className="text-xl font-semibold" >Filtros</h3>
           <button
-            className="text-sm text-blue-600 hover:text-blue-800"
+            className="text-sm text-blue-600 hover:text-blue-800 hover:underline"
             onClick={resetFilters}
           >
             Limpiar
