@@ -34,7 +34,7 @@ export const PruebaTecnica = () => {
 
   const uniqueRoles = useMemo(() => {
     return ['all', ...new Set(users.map(user => user.role))];
-  }, []);
+  }, [users]);
 
   const filteredData = useMemo(() => {
 
@@ -78,29 +78,29 @@ export const PruebaTecnica = () => {
   }
 
   useEffect(() => {
+    setTimeout(() => {
     try{
 
-      setTimeout(() => {
+        // throw new Error("Error inesperado al obtener datos");
+
         setUsers(data);
         setStatus("success");
-      }, 800)
-
-
-    }catch (error: any) {
-      setStatus('error');
-      setErrorMessage(error.message)
-    }
+      }catch (error: any) {
+        setStatus('error');
+        setErrorMessage(error.message)
+      }
+    }, 800)
   }, [])
 
  
 
-  if (status === 'error') {
-    return (
-      <div className="p-4 text-red-500 font-semibold">
-        {errorMessage ?? 'Error inesperado' } 
-      </div>
-    )
-  }
+  // if (status === 'error') {
+  //   return (
+  //     <div className="p-4 text-red-500 font-semibold">
+  //       {errorMessage ?? 'Error inesperado' } 
+  //     </div>
+  //   )
+  // }
 
   return (
     <div className="flex gap-5  bg-gray-50 h-screen">
@@ -213,8 +213,14 @@ export const PruebaTecnica = () => {
 
         {status === 'loading' && <div>Loading</div>}
 
+        {status === 'error' &&  
+
+        <div className="p-4 text-red-500 font-semibold">
+         {errorMessage ?? 'Error inesperado' } 
+        </div>}
+
         { 
-          (filteredData.length === 0) && (status !== 'loading') ? (
+          (filteredData.length === 0) && (status !== 'loading') && (status !== 'error') ? (
             <div className="text-center py-12 text-gray-500" >
               No se encontraron condidatos con los filtros seleccionados.
             </div>
