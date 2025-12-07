@@ -231,7 +231,7 @@ export const PruebaTecnica = () => {
 
                   filteredData.map(user => (
 
-                    <Card className="p-4 font-montserrat">
+                    <Card key={user.id} className="p-4 font-montserrat">
                       <CardHeader>
                         <CardTitle>{user.name}</CardTitle>
                         <CardDescription className="font-thin">{user.role}</CardDescription>
