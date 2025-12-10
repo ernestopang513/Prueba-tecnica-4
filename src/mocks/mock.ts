@@ -11,7 +11,7 @@ export interface User {
   createdAt: string;
 }
 
-export const data: User[] = [
+export const mocks: User[] = [
   { "id": "c1", "name": "Ana Rodríguez", "email": "ana.rodriguez@example.com", "role": "ventas", "experienceYears": 2, "hasRFC": true, "isMigrant": false, "createdAt": "2024-10-10T15:23:00Z" },
   { "id": "c2", "name": "Luis Hernández", "email": "luis.hdz@example.com", "role": "atención al cliente", "experienceYears": 1, "hasRFC": false, "isMigrant": true, "createdAt": "2024-11-02T11:10:00Z" },
   { "id": "c3", "name": "María Gómez", "email": "maria.gomez@example.com", "role": "ventas", "experienceYears": 4, "hasRFC": true, "isMigrant": true, "createdAt": "2024-09-25T18:42:00Z" },

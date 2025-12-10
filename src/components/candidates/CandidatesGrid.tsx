@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { formatDate } from "@/helper/formatDate";
 
 interface Props {
-    errorMessage: string | null;
+    errorMessage?: string;
     filteredData: User[];
     status: 'loading' | 'error' | 'success'
 

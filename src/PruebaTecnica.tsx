@@ -14,7 +14,7 @@ export interface filtersProps {
 
 export const PruebaTecnica = () => {
 
-  const {errorMessage, filteredData, resetFilters, status, uniqueRoles, filters, setFilters} = useUsersData()
+  const {error, candidates, resetFilters, status, uniqueRoles, filters, setFilters} = useUsersData()
 
   
 
@@ -32,8 +32,8 @@ export const PruebaTecnica = () => {
 
 
       <CandidatesGrid
-        errorMessage={errorMessage}
-        filteredData={filteredData}
+        errorMessage={error?.message}
+        filteredData={candidates}
         status={status}
 
       />
