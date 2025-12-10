@@ -16,9 +16,6 @@ type StatusType = 'loading' | 'error' | 'success';
 
 export const useUsersData = () => {
   
-      // const [status, setStatus] = useState<'loading' | 'error' | 'success'>('loading');
-      // const [users, setUsers] = useState<User[]>([])
-      // const [errorMessage, setErrorMessage] = useState<string | null >(null);
     
       const [filters, setFilters] = useState<filtersProps>({
         role: 'all',

@@ -1,6 +1,7 @@
 import type { User } from "@/mocks/mock";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../ui/card"
 import { formatDate } from "@/helper/formatDate";
+import { Spinner } from "../ui/spinner";
 
 interface Props {
     errorMessage?: string;
@@ -15,7 +16,7 @@ export const CandidatesGrid = ({errorMessage, filteredData, status}: Props) => {
 
         <h2 className="text-2xl font-semibold font-montserrat mb-4" >Candidatos</h2>
 
-        {status === 'loading' && <div>Loading</div>}
+        {status === 'loading' && <div className="flex justify-center items-center h-full"><Spinner className="size-8"/></div>}
 
         {status === 'error' &&  
 
